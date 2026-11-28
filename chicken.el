@@ -2,7 +2,7 @@
 
 
 (require 'cmuscheme)
-(require 'cl)
+(require 'cl-lib)
 
 (define-key scheme-mode-map "\C-c\C-l" 'chicken-load-current-file)
 (define-key scheme-mode-map "\C-c\C-k" 'chicken-compile-current-file)
@@ -51,7 +51,7 @@
   "hacked version from cmuscheme.el"
   (interactive)
   (let* ((str (buffer-substring (save-excursion (backward-sexp) (point)) (point)))
-	 (lnbreak (position ?\n str)))
+	 (lnbreak (cl-position ?\n str)))
     (comint-send-string (scheme-proc) str)
     (comint-send-string 
      (scheme-proc)
